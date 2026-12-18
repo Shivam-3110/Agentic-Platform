@@ -11,6 +11,9 @@ async function startServer() {
   if (!process.env.MONGODB_URI) {
     throw new Error('MONGODB_URI is required');
   }
+  if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET, 'utf8') < 32) {
+    throw new Error('JWT_SECRET must be configured with at least 32 random bytes');
+  }
 
   await connectDatabase();
 

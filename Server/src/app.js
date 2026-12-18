@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import { errorHandler } from '../data/assets.js';
 import cookieParser from 'cookie-parser';
+import authRouter from './routes/auth.routes.js';
 const app = express();
 
 app.use(cors({
@@ -16,6 +17,9 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.send('server is running');
 });
+
+app.use("/api/auth",authRouter);
+
 
 // Register last so it can handle errors from earlier middleware/routes
 app.use(errorHandler);
