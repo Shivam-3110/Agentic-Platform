@@ -1,9 +1,31 @@
 import mongoose from 'mongoose';
 
+const toolCallActivitySchema = new mongoose.Schema({
+  toolName:{type:String, required:true},
+  summary:{type:String, default:"",maxlength:1000},
+
+},{_id:false})
+
+const chatMessageSchema = new mongoose.Schema({
+  role:{type:String,required:true},
+  content:{type:String,required:true},
+  toolCalls:{type:[],default:[]},
+  generatedFiles:{
+    type:[{
+      fileId:{type:mongoose.Schema.Types.ObjectId,ref:"fileModel"},
+      name:String,
+      size:Number,
+    }],
+    default:[]
+  }, timestamps:{type:Date,default:Date.now}
+},{_id:true})
+
+
 export const chatSessionSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref:
+     'User',
     required: true,
     alias: 'userid',
   },
@@ -13,14 +35,13 @@ export const chatSessionSchema = new mongoose.Schema({
     required: true,
     alias: 'botid',
   },
+  messages:{
+    type:[],
+    default:[]
+  }
 }, {
   timestamps: true,
-  toJSON: {
-    transform(_document, result) {
-      delete result.__v;
-      return result;
-    },
-  },
+  
 });
 
 chatSessionSchema.index({ userId: 1 });
