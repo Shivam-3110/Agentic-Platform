@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { UserModel } from "../models/user.model";
+import { UserModel } from "../models/user.model.js";
 
 
 export async function requireAuth(req,res,next){
@@ -10,8 +10,8 @@ export async function requireAuth(req,res,next){
                 error:"Authentication required"
             });
         }
-        const decoed = jwt.verify(token,process.env.JWT_SECRET)
-        const user = await UserModel.findById(decoded.userId).select("-passwordHash").lean()
+        const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        const user = await UserModel.findById(decoded.userId ?? decoded.sub).select("-passwordHash").lean()
         if(!user){
             return res.status(401).json({
                 error:"user not found"
@@ -21,6 +21,6 @@ export async function requireAuth(req,res,next){
         req.user = user;
         next()
     } catch (error) {
-        console.log(error);
+        return res.status(401).json({ error: 'Invalid or expired token.' });
     }
 }
