@@ -22,7 +22,7 @@ export async function signup(req, res) {
   const token = createAuthToken(user.id);
   res.cookie("token",token,{
     httpOnly:true,
-    secure:ProcessingInstruction.env.NODE_ENV==="production",
+    secure:process.env.NODE_ENV==="production",
     samesite:"lax",
     path:"/",
     maxAge:7*24*60*60*1000
@@ -59,17 +59,15 @@ export async function login(req, res) {
 }
 
 export async function logout(_req,res) {
-   res.cookie("token",token,{
+  res.clearCookie("token",{
     httpOnly:true,
-    secure:ProcessingInstruction.env.NODE_ENV==="production",
-    samesite:"lax",
+    secure:process.env.NODE_ENV==="production",
+    sameSite:"lax",
     path:"/",
-    maxAge:7*24*60*60*1000
   });
   res.json({
     ok:true
   })
-
 }
 
 export async function me(req,res){

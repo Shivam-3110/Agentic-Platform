@@ -4,6 +4,7 @@ import { errorHandler } from '../data/assets.js';
 import cookieParser from 'cookie-parser';
 import authRouter from './routes/auth.routes.js';
 import botRouter from './routes/bot.routes.js';
+import fileRouter from './routes/file.routes.js';
 const app = express();
 
 app.use(cors({
@@ -21,6 +22,8 @@ app.get('/', (req, res) => {
 
 app.use("/api/auth",authRouter);
 app.use("/api/bots",botRouter);
+app.use("/api/files",fileRouter);
+
 
 // Register last so it can handle errors from earlier middleware/routes
 app.use(errorHandler);
