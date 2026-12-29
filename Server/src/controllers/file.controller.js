@@ -1,4 +1,5 @@
 import { fileModel } from '../models/FileRecord.model.js';
+import '../models/Task.model.js';
 import { readPrivateFile } from '../services/StorageService.js';
 
 export async function listFiles(req, res) {
