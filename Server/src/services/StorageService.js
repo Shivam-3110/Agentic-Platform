@@ -1,4 +1,4 @@
-import { sanitizeFilenameWithExtension } from "../../data/assets.js";
+import { getMimeType, sanitizeFilenameWithExtension } from "../../data/assets.js";
 import { fileModel } from "../models/FileRecord.model.js";
 
 export async function readPrivateFile(fileRecord) {
@@ -34,7 +34,7 @@ export async function savePrivateFile({userId,taskId = null , botId = null,origi
       taskId,
       botId,
       originalName:safeName,
-      mimeType:mime
+      mimeType:mimeType|| getMimeType(safeName)
    })
 
 
